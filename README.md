@@ -2,6 +2,8 @@
 
 Pentacam **progression** helper: four PDF slots (OD/OS × baseline/follow-up), extraction of Kmax (anterior / Topometric), Asti, and Dünnste Stelle, **Δ** values after confirmation, and **G-BA-style** CXL progression flags.
 
+**Important:** This project is **not for clinical use** as-is; it is intended for **demo and development**. Compliance notes in `docs/compliance/` are **informational only**, not certification or legal advice. See **[DISCLAIMER.md](DISCLAIMER.md)** before use.
+
 ## Setup
 
 ```bash

@@ -1,5 +1,7 @@
 # Regulatory Compliance Assessment — KeraProgress-AI Codebase
 
+> **Reader notice:** This assessment is a working document only. It is **not** legal or regulatory sign-off. See the repository **[DISCLAIMER.md](../../DISCLAIMER.md)** for scope and limitations (clinical use, demo-only intent, and the status of compliance materials).
+
 ## Document control
 
 | Field | Value |
