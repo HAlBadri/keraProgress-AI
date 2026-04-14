@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KeraProgress-AI</title>
+  <style>
+    :root { font-family: system-ui, sans-serif; line-height: 1.45; color: #1a1a1a; }
+    body { max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
+    h1 { font-size: 1.35rem; font-weight: 600; }
+    fieldset { border: 1px solid #ccc; border-radius: 6px; padding: 1rem 1rem 0.5rem; margin-bottom: 1rem; }
+    legend { padding: 0 0.35rem; }
+    label { display: flex; gap: 0.5rem; align-items: center; margin: 0.5rem 0; cursor: pointer; }
+    input[type="text"] { width: 100%; max-width: 16rem; padding: 0.35rem 0.5rem; }
+    button { margin-top: 0.75rem; padding: 0.45rem 1rem; border-radius: 6px; border: 1px solid #333; background: #222; color: #fff; cursor: pointer; }
+    button:hover { background: #000; }
+    .error { background: #fee; border: 1px solid #c33; padding: 0.75rem; border-radius: 6px; margin: 1rem 0; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+    th, td { text-align: left; border-bottom: 1px solid #ddd; padding: 0.4rem 0.25rem; }
+    th { width: 42%; font-weight: 600; }
+    .muted { color: #555; font-size: 0.9rem; }
+    pre { background: #f6f6f6; padding: 0.75rem; border-radius: 6px; overflow: auto; font-size: 0.8rem; white-space: pre-wrap; }
+    .notes { margin-top: 0.5rem; }
+  </style>
+</head>
+<body>
+  <h1>KeraProgress-AI</h1>
+  <p class="muted">Pentacam-PDF oder Bild hochladen. Es werden <strong>Asti</strong>, <strong>K Max (Vorderfl.)</strong> und <strong>Dünnste Stelle</strong> aus dem erkannten Text extrahiert.</p>
+
+  {% if error %}
+  <div class="error" role="alert">{{ error }}</div>
+  {% endif %}
+
+  <form action="/extract" method="post" enctype="multipart/form-data">
+    <fieldset>
+      <legend>Datei</legend>
+      <label>PDF oder Bild <input type="file" name="file" accept=".pdf,.jpg,.jpeg,.png,.tif,.tiff,.bmp,.webp" required /></label>
+    </fieldset>
+    <fieldset>
+      <legend>Optionen</legend>
+      <label><input type="checkbox" name="force_ocr" value="true" /> OCR erzwingen (PDF als Scan einlesen)</label>
+      <label><input type="checkbox" name="show_debug_text" value="true" /> Erkannten Text anzeigen (gekürzt)</label>
+      <label>Tesseract-Sprachen <input type="text" name="ocr_lang" value="deu+eng" autocomplete="off" /></label>
+    </fieldset>
+    <button type="submit">Auswerten</button>
+  </form>
+
+  {% if result %}
+  <h2 class="muted">Ergebnis{% if filename %} — {{ filename }}{% endif %}</h2>
+  <table>
+    <tbody>
+      <tr><th>Asti (Cornea Vorderfläche)</th><td>{% if result.asti_dpt %}{{ result.asti_dpt }} Dpt{% elif result.asti_raw %}{{ result.asti_raw }} (roh){% else %}—{% endif %}</td></tr>
+      <tr><th>K Max (Vorderfl.)</th><td>{% if result.k_max_vorderfl_d %}{{ result.k_max_vorderfl_d }} D{% elif result.k_max_vorderfl_raw %}{{ result.k_max_vorderfl_raw }} (roh){% else %}—{% endif %}</td></tr>
+      <tr><th>Dünnste Stelle</th><td>{% if result.duennste_stelle_um %}{{ result.duennste_stelle_um }} µm{% elif result.duennste_raw %}{{ result.duennste_raw }} (roh){% else %}—{% endif %}</td></tr>
+    </tbody>
+  </table>
+  {% if result.notes %}
+  <div class="notes muted">
+    {% for n in result.notes %}<p>{{ n }}</p>{% endfor %}
+  </div>
+  {% endif %}
+  {% if result.text_sample %}
+  <h3 class="muted">Erkannten Text</h3>
+  <pre>{{ result.text_sample }}</pre>
+  {% endif %}
+  {% endif %}
+</body>
+</html>
